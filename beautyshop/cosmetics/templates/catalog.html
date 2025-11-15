@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="uk-grid-divider" uk-grid>
+    <div class="uk-width-1-4@m">
+        <div class="uk-card uk-card-default uk-card-body">
+            <h3 class="pink-text">Категории</h3>
+            <ul class="uk-nav uk-nav-default">
+                <li class="{% if not request.GET.category %}uk-active{% endif %}">
+                    <a href="{% url 'catalog' %}">Все товары</a>
+                </li>
+                {% for category in categories %}
+                <li class="{% if request.GET.category == category.id|stringformat:'i' %}uk-active{% endif %}">
+                    <a href="{% url 'catalog' %}?category={{ category.id }}">{{ category.name }}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="uk-width-3-4@m">
+        <div class="uk-card uk-card-default uk-card-body uk-margin-bottom">
+            <form class="uk-search uk-search-default uk-width-1-1">
+                <span uk-search-icon></span>
+                <input class="uk-search-input" type="search" name="q" placeholder="Поиск косметики..." value="{{ query }}">
+            </form>
+        </div>
+
+        <div class="uk-grid-small uk-child-width-1-3@m" uk-grid>
+            {% for product in products %}
+            <div>
+                <div class="uk-card uk-card-default uk-card-hover uk-box-shadow-hover-medium">
+                    <div class="uk-card-media-top">
+                        <img src="{{ product.image_url }}" alt="{{ product.name }}" style="height: 200px; object-fit: cover; width: 100%;" onerror="this.src='https://via.placeholder.com/400x300/F8BBD0/FFFFFF?text=Изображение'">
+                    </div>
+                    <div class="uk-card-body">
+                        <h3 class="uk-card-title uk-text-small">{{ product.name }}</h3>
+                        <p class="uk-text-meta uk-margin-remove-top">{{ product.category.name }}</p>
+                        <p class="uk-text-muted uk-text-small">{{ product.description|truncatewords:10 }}</p>
+                        <div class="uk-flex uk-flex-between uk-flex-middle">
+                            <span class="uk-text-bold uk-text-large pink-text">{{ product.price }} ₽</span>
+                            <button onclick="addToCart({{ product.id }})" class="uk-button uk-button-primary uk-button-small">
+                                В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="uk-width-1-1">
+                <div class="uk-text-center uk-padding-large">
+                    <h3 class="pink-text">Товары не найдены</h3>
+                    <p class="uk-text-muted">Попробуйте изменить параметры поиска</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

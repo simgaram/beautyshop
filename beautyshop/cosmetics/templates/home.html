@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="uk-position-relative uk-visible-toggle uk-light" tabindex="-1" uk-slider>
+    <ul class="uk-slider-items uk-child-width-1-1">
+        <li>
+            <div class="pink-bg-medium" style="height: 400px;">
+                <div class="uk-position-center uk-text-center">
+                    <h2 class="uk-heading-large uk-text-bold">Добро пожаловать в мир красоты</h2>
+                    <p class="uk-text-lead">Откройте для себя лучшую косметику</p>
+                    <a href="{% url 'catalog' %}" class="uk-button uk-button-primary uk-button-large">Начать покупки</a>
+                </div>
+            </div>
+        </li>
+        <li>
+            <div class="pink-bg-light" style="height: 400px;">
+                <div class="uk-position-center uk-text-center">
+                    <h2 class="uk-heading-large uk-text-bold pink-text">Новая коллекция</h2>
+                    <p class="uk-text-lead uk-text-muted">Свежие поступления уже ждут вас</p>
+                    <a href="{% url 'catalog' %}" class="uk-button uk-button-primary uk-button-large">Смотреть новинки</a>
+                </div>
+            </div>
+        </li>
+    </ul>
+</div>
+
+<div class="uk-section">
+    <div class="uk-container">
+        <h2 class="uk-heading-line uk-text-center"><span class="pink-text">О нашем магазине</span></h2>
+        
+        <ul uk-accordion>
+            <li class="uk-open">
+                <a class="uk-accordion-title uk-background-muted" href="#">Почему выбирают нас?</a>
+                <div class="uk-accordion-content uk-background-default">
+                    <p>Мы тщательно отбираем косметику, чтобы предложить вам только лучшее качество по доступным ценам.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title uk-background-muted" href="#">Бесплатная доставка</a>
+                <div class="uk-accordion-content uk-background-default">
+                    <p>При заказе от 3000 рублей - доставка бесплатно по всей России.</p>
+                </div>
+            </li>
+            <li>
+                <a class="uk-accordion-title uk-background-muted" href="#">Гарантия качества</a>
+                <div class="uk-accordion-content uk-background-default">
+                    <p>Все товары сертифицированы и имеют оригинальное происхождение.</p>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<div class="uk-section">
+    <div class="uk-container">
+        <h2 class="uk-heading-line uk-text-center"><span class="pink-text">Популярные категории</span></h2>
+        <div class="uk-grid-small uk-child-width-1-3@m" uk-grid>
+            <div>
+                <div class="uk-card uk-card-default uk-card-body uk-text-center uk-box-shadow-hover-small">
+                    <span class="uk-icon-button uk-button-primary" uk-icon="heart"></span>
+                    <h3 class="uk-card-title">Уход за кожей</h3>
+                    <p class="uk-text-muted">Кремы, сыворотки, тоники</p>
+                </div>
+            </div>
+            <div>
+                <div class="uk-card uk-card-default uk-card-body uk-text-center uk-box-shadow-hover-small">
+                    <span class="uk-icon-button uk-button-primary" uk-icon="paint-bucket"></span>
+                    <h3 class="uk-card-title">Декоративная</h3>
+                    <p class="uk-text-muted">Помады, тени, тональные средства</p>
+                </div>
+            </div>
+            <div>
+                <div class="uk-card uk-card-default uk-card-body uk-text-center uk-box-shadow-hover-small">
+                    <span class="uk-icon-button uk-button-primary" uk-icon="star"></span>
+                    <h3 class="uk-card-title">Парфюмерия</h3>
+                    <p class="uk-text-muted">Духи, туалетная вода</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="uk-text-center uk-margin-large">
+            <a href="{% url 'catalog' %}" class="uk-button uk-button-primary uk-button-large">Перейти в каталог</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Rose Cosmetics{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.16.15/dist/css/uikit.min.css" />
+    <style>
+        .pink-bg-light { background-color: #fdf2f8; }
+        .pink-bg-medium { background-color: #fce7f3; }
+        .pink-border { border-color: #f9a8d4; }
+        .pink-text { color: #db2777; }
+    </style>
+</head>
+<body class="pink-bg-light">
+    <header class="pink-bg-medium uk-box-shadow-small">
+        <nav class="uk-navbar-container uk-navbar" uk-navbar>
+            <div class="uk-navbar-left">
+                <a class="uk-navbar-item uk-logo pink-text uk-text-bold" href="{% url 'home' %}">🌸 Rose Cosmetics</a>
+                <ul class="uk-navbar-nav">
+                    <li><a href="{% url 'home' %}" class="uk-text-emphasis">Главная</a></li>
+                    <li><a href="{% url 'catalog' %}" class="uk-text-emphasis">Каталог</a></li>
+                </ul>
+            </div>
+            <div class="uk-navbar-right">
+                <div class="uk-navbar-item">
+                    <a href="{% url 'cart' %}" class="uk-button uk-button-default pink-border">
+                        🛒 Корзина
+                        {% if cart_items_count %}
+                        <span class="uk-badge">{{ cart_items_count }}</span>
+                        {% endif %}
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="uk-container uk-margin-top">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="pink-bg-medium uk-section uk-section-small uk-margin-large-top">
+        <div class="uk-container">
+            <div class="uk-text-center">
+                <p class="uk-text-muted">&copy; 2025 Rose Cosmetics.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.15/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.15/dist/js/uikit-icons.min.js"></script>
+
+    <script>
+    function addToCart(productId) {
+        fetch(`/add-to-cart/${productId}/`, {
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Обновляем счетчик корзины
+                const badge = document.querySelector('.uk-badge');
+                if (badge) {
+                    badge.textContent = data.cart_count;
+                } else {
+                    const cartButton = document.querySelector('a[href*="cart"]');
+                    cartButton.innerHTML = `🛒 Корзина <span class="uk-badge">${data.cart_count}</span>`;
+                }
+
+                // Показываем уведомление
+                UIkit.notification({
+                    message: data.message,
+                    status: 'success',
+                    pos: 'top-right',
+                    timeout: 2000
+                });
+            }
+        });
+    }
+    </script>
+</body>
+</html>
